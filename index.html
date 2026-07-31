@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دعوة الزفاف التفاعلية 💍</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      background: radial-gradient(circle at center, #2d124d 0%, #0f041c 100%);
+      color: #fff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+    }
+
+    .header-box { text-align: center; margin-top: 10px; z-index: 10; }
+    .header-box h1 { font-size: 1.8rem; color: #ffd700; text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+    .header-box p { font-size: 0.95rem; color: #e2d1f9; margin-top: 4px; }
+
+    .game-stage {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      height: 60vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .speech-bubble {
+      position: absolute;
+      top: 15%;
+      padding: 10px 16px;
+      background: #ffffff;
+      color: #d32f2f;
+      font-weight: bold;
+      font-size: 1rem;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      pointer-events: none;
+      z-index: 30;
+      text-align: center;
+      border: 3px solid #ff5252;
+    }
+    .speech-bubble.show { opacity: 1; transform: scale(1); }
+
+    .characters-container {
+      position: relative;
+      width: 100%;
+      height: 260px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      z-index: 5;
+    }
+
+    .character {
+      position: relative;
+      width: 130px;
+      height: 220px;
+      cursor: pointer;
+      transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .game-stage.hug .groom-char { transform: translateX(45px) rotate(8deg); }
+    .game-stage.hug .bride-char { transform: translateX(-45px) rotate(-8deg); }
+
+    @keyframes shakeAngry {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-8px) rotate(-5deg); }
+      40% { transform: translateX(8px) rotate(5deg); }
+      60% { transform: translateX(-8px) rotate(-5deg); }
+      80% { transform: translateX(8px) rotate(5deg); }
+    }
+    .angry-anim { animation: shakeAngry 0.4s ease-in-out infinite !important; }
+
+    /* الظرف الـ 3D */
+    .envelope-box {
+      position: absolute;
+      top: 5%;
+      width: 300px;
+      height: 200px;
+      perspective: 1000px;
+      opacity: 0;
+      transform: translateY(-50px) scale(0.5);
+      transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      pointer-events: none;
+      z-index: 20;
+    }
+    .envelope-box.show { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+
+    .env-wrapper {
+      position: relative; width: 100%; height: 100%;
+      background: #e5b887; border-radius: 10px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5); cursor: pointer;
+    }
+    .env-lid {
+      position: absolute; top: 0; left: 0; width: 0; height: 0;
+      border-left: 150px solid transparent; border-right: 150px solid transparent;
+      border-top: 110px solid #cb9b67; transform-origin: top;
+      transition: transform 0.7s ease; z-index: 4;
+    }
+    .env-card {
+      position: absolute; left: 10px; right: 10px; bottom: 10px; height: 180px;
+      background: #2e7d32; border: 3px solid #ffffff; border-radius: 8px; z-index: 2;
+      transition: transform 0.8s ease; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; color: #fff; text-align: center;
+    }
+    .env-pocket {
+      position: absolute; bottom: 0; left: 0; width: 0; height: 0;
+      border-left: 150px solid #f3d4ae; border-right: 150px solid #f3d4ae;
+      border-bottom: 105px solid #dcae7d; border-top: 95px solid transparent;
+      border-radius: 0 0 10px 10px; z-index: 3;
+    }
+    .env-wrapper.open .env-lid { transform: rotateX(180deg); z-index: 1; }
+    .env-wrapper.open .env-card { transform: translateY(-130px) scale(1.1); z-index: 5; }
+
+    /* شاشة عرض الميديا */
+    .media-modal {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.85); z-index: 100; display: none;
+      justify-content: center; align-items: center; flex-direction: column;
+      padding: 20px;
+    }
+    .media-modal.active { display: flex; }
+
+    .modal-video {
+      width: 280px; height: auto; border-radius: 15px;
+      box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+      border: 3px solid #ffd700;
+      display: none;
+    }
+
+    .modal-image {
+      width: 90%; max-width: 420px; max-height: 85vh;
+      object-fit: contain; border-radius: 12px;
+      box-shadow: 0 0 35px rgba(255,255,255,0.9);
+      display: none; animation: popUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popUp {
+      0% { transform: scale(0.3); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .btn-hug {
+      background: linear-gradient(135deg, #ff4081 0%, #d81b60 100%);
+      color: #fff; border: none; padding: 12px 30px; font-size: 1.1rem;
+      font-weight: bold; border-radius: 30px; cursor: pointer;
+      box-shadow: 0 5px 20px rgba(216, 27, 96, 0.5); margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-box">
+    <h1>💕 لعبة الزفاف الكيوت 💕</h1>
+    <p id="subHint">اضغطي على "خليهم يحضنوا بعض" أولاً! ✨</p>
+  </div>
+
+  <div class="game-stage" id="stage">
+    <div class="speech-bubble" id="speechBubble">غيارين عليكِ! 😡</div>
+
+    <div class="envelope-box" id="envelopeBox">
+      <div class="env-wrapper" id="envWrapper">
+        <div class="env-lid"></div>
+        <div class="env-card">
+          <h3>💌 انقري لفتح المفاجأة 💌</h3>
+        </div>
+        <div class="env-pocket"></div>
+      </div>
+    </div>
+
+    <!-- الشخصيات -->
+    <div class="characters-container">
+      <div class="character groom-char" id="groom">
+        <svg viewBox="0 0 100 160" width="100%" height="100%">
+          <rect x="25" y="70" width="50" height="80" rx="10" fill="#1e1e2f" />
+          <polygon points="50,70 38,100 62,100" fill="#ffffff" />
+          <polygon points="42,75 50,78 42,81" fill="#e91e63" />
+          <polygon points="58,75 50,78 58,81" fill="#e91e63" />
+          <circle cx="50" cy="45" r="30" fill="#ffdbac" />
+          <path d="M 22 40 Q 50 15 78 40 Q 75 25 50 25 Q 25 25 22 40 Z" fill="#3e2723" />
+          <circle cx="40" cy="45" r="5" fill="#212121" />
+          <circle cx="60" cy="45" r="5" fill="#212121" />
+          <circle cx="42" cy="43" r="2" fill="#ffffff" />
+          <circle cx="62" cy="43" r="2" fill="#ffffff" />
+          <path d="M 43 57 Q 50 63 57 57" stroke="#d81b60" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <circle cx="33" cy="52" r="4" fill="#ff80ab" opacity="0.6" />
+          <circle cx="67" cy="52" r="4" fill="#ff80ab" opacity="0.6" />
+          <path id="groomAngryBrow" d="M 33 36 L 45 40 M 67 36 L 55 40" stroke="#3e2723" stroke-width="3" opacity="0" />
+        </svg>
+      </div>
+
+      <div class="character bride-char" id="bride">
+        <svg viewBox="0 0 100 160" width="100%" height="100%">
+          <path d="M 20 150 L 35 70 L 65 70 L 80 150 Z" fill="#ffffff" />
+          <path d="M 20 150 Q 50 160 80 150 Q 50 140 20 150 Z" fill="#f5f5f5" />
+          <circle cx="50" cy="45" r="30" fill="#ffdbac" />
+          <path d="M 18 45 Q 50 10 82 45 Q 85 110 50 120 Q 15 110 18 45 Z" fill="#ffffff" opacity="0.5" />
+          <path d="M 38 22 L 44 28 L 50 18 L 56 28 L 62 22 L 58 31 L 42 31 Z" fill="#ffd700" />
+          <circle cx="40" cy="45" r="5" fill="#212121" />
+          <circle cx="60" cy="45" r="5" fill="#212121" />
+          <circle cx="42" cy="43" r="2" fill="#ffffff" />
+          <circle cx="62" cy="43" r="2" fill="#ffffff" />
+          <path d="M 44 57 Q 50 62 56 57" stroke="#e91e63" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <circle cx="33" cy="52" r="4.5" fill="#ff4081" opacity="0.6" />
+          <circle cx="67" cy="52" r="4.5" fill="#ff4081" opacity="0.6" />
+          <path id="brideAngryBrow" d="M 33 36 L 45 40 M 67 36 L 55 40" stroke="#3e2723" stroke-width="3" opacity="0" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn-hug" id="hugBtn">✨ خليهم يحضنوا بعض 💖</button>
+  </div>
+
+  <!-- الشاشة المنبثقة -->
+  <div class="media-modal" id="mediaModal">
+    <video class="modal-video" id="weddingVideo" playsinline muted>
+      <source src="wedding_video.mp4" type="video/mp4">
+    </video>
+
+    <img class="modal-image" id="invitationImg" src="invitation_card.jpg" alt="دعوة الزفاف">
+  </div>
+
+  <audio id="weddingAudio" src="wedding_song.mp3" loop></audio>
+
+  <script>
+    const stage = document.getElementById('stage');
+    const hugBtn = document.getElementById('hugBtn');
+    const envelopeBox = document.getElementById('envelopeBox');
+    const envWrapper = document.getElementById('envWrapper');
+    const speechBubble = document.getElementById('speechBubble');
+    const subHint = document.getElementById('subHint');
+
+    const groom = document.getElementById('groom');
+    const bride = document.getElementById('bride');
+    const groomAngryBrow = document.getElementById('groomAngryBrow');
+    const brideAngryBrow = document.getElementById('brideAngryBrow');
+
+    const mediaModal = document.getElementById('mediaModal');
+    const weddingVideo = document.getElementById('weddingVideo');
+    const invitationImg = document.getElementById('invitationImg');
+
+    const weddingAudio = document.getElementById('weddingAudio');
+    const brideAudio = new Audio('bride_angry.mp3');
+    const groomAudio = new Audio('groom_angry.mp3');
+
+    let isHugged = false;
+
+    hugBtn.addEventListener('click', () => {
+      stage.classList.add('hug');
+      isHugged = true;
+      hugBtn.style.display = 'none';
+      subHint.textContent = "افتحي الظرف فوق، وجربي تلمسي العريس أو العروسة! 😉";
+
+      setTimeout(() => {
+        envelopeBox.classList.add('show');
+      }, 600);
+    });
+
+    // عند فتح الظرف
+    envWrapper.addEventListener('click', () => {
+      envWrapper.classList.add('open');
+      
+      setTimeout(() => {
+        mediaModal.classList.add('active');
+        
+        // فحص وجود فيديو لتشغيله أو الانتقال للصور فوراً
+        weddingVideo.play().then(() => {
+          weddingVideo.style.display = 'block';
+          weddingVideo.muted = false;
+        }).catch(() => {
+          // لو الفيديو غير متاح -> يظهر كارت الدعوة والأغنية تلقائياً
+          showInvitationCard();
+        });
+      }, 700);
+    });
+
+    // عند انتهاء الفيديو تلقائياً ينقل على كارت الدعوة
+    weddingVideo.addEventListener('ended', () => {
+      showInvitationCard();
+    });
+
+    function showInvitationCard() {
+      weddingVideo.style.display = 'none';
+      invitationImg.style.display = 'block';
+      weddingAudio.play().catch(()=>{});
+    }
+
+    // غيرة العروسة
+    groom.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!isHugged) return;
+      bride.classList.add('angry-anim');
+      brideAngryBrow.style.opacity = '1';
+      speechBubble.textContent = "العروسة: بتكلمي جوزييي ليه؟! 😡🔥";
+      speechBubble.style.left = '55%';
+      speechBubble.classList.add('show');
+
+      brideAudio.currentTime = 0;
+      brideAudio.play().catch(()=>{});
+
+      setTimeout(() => {
+        bride.classList.remove('angry-anim');
+        brideAngryBrow.style.opacity = '0';
+        speechBubble.classList.remove('show');
+      }, 1500);
+    });
+
+    // غيرة العريس
+    bride.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!isHugged) return;
+      groom.classList.add('angry-anim');
+      groomAngryBrow.style.opacity = '1';
+      speechBubble.textContent = "العريس: حد يلمس مراتي بردو؟! 😤⚔️";
+      speechBubble.style.left = '15%';
+      speechBubble.classList.add('show');
+
+      groomAudio.currentTime = 0;
+      groomAudio.play().catch(()=>{});
+
+      setTimeout(() => {
+        groom.classList.remove('angry-anim');
+        groomAngryBrow.style.opacity = '0';
+        speechBubble.classList.remove('show');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
