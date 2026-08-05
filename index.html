@@ -126,70 +126,59 @@
       background-color: var(--bg-cream);
       width: 100%;
       border-radius: 16px;
-      padding: 30px 20px 30px;
+      padding: 40px 20px 30px;
       text-align: center;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
       position: relative;
     }
 
-    .card-preview-img {
-      width: 100%;
-      max-height: 220px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid var(--gold-accent);
-      margin-bottom: 20px;
-    }
-
     .heart-badge {
-      width: 50px;
-      height: 50px;
+      width: 56px;
+      height: 56px;
       background-color: var(--royal-blue);
       border-radius: 50%;
-      margin: -25px auto 15px;
+      margin: 0 auto 25px;
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 4px 12px rgba(18, 55, 109, 0.3);
-      position: relative;
-      z-index: 2;
     }
 
     .heart-badge svg {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       fill: #ffffff;
     }
 
     .cover-names {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 700;
       color: var(--royal-blue);
       letter-spacing: 2px;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .cover-amp {
       font-family: 'Playfair Display', serif;
       font-style: italic;
-      font-size: 15px;
+      font-size: 16px;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .cover-date {
-      font-size: 15px;
+      font-size: 16px;
       color: var(--royal-blue);
-      margin: 15px 0 6px;
+      margin: 20px 0 8px;
       font-weight: 600;
       letter-spacing: 1px;
     }
 
     .cover-subtitle {
       font-family: 'Playfair Display', serif;
-      font-size: 14px;
+      font-size: 15px;
       color: var(--text-muted);
-      margin-bottom: 25px;
+      margin-bottom: 35px;
     }
 
     .open-btn {
@@ -199,7 +188,7 @@
       padding: 12px 42px;
       border-radius: 25px;
       font-family: 'Cinzel', serif;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 600;
       letter-spacing: 1px;
       cursor: pointer;
@@ -462,6 +451,7 @@
       border-top: 1px solid rgba(18, 55, 109, 0.15);
       padding-top: 30px;
       margin-top: 10px;
+      margin-bottom: 30px;
     }
 
     .venue-title-header {
@@ -487,9 +477,19 @@
       letter-spacing: 1px;
     }
 
+    /* Invitation Card Image (Page 2 - Bottom) */
+    .bottom-card-img {
+      width: 100%;
+      max-width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--gold-accent);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      margin: 20px 0 30px;
+    }
+
     /* --- MESSAGES / GUESTBOOK --- */
     .guestbook-section {
-      margin-top: 40px;
+      margin-top: 10px;
       border-top: 1px dashed var(--gold-accent);
       padding-top: 30px;
       text-align: center;
@@ -679,9 +679,6 @@
     <!-- FIRST SCREEN: COVER CARD OVERLAY -->
     <div class="cover-overlay" id="cover-overlay">
       <div class="cover-card">
-        <!-- Invitation Card Image -->
-        <img src="Invitationcard.jpg" alt="Wedding Invitation Card" class="card-preview-img" onerror="this.style.display='none'">
-
         <div class="heart-badge">
           <svg viewBox="0 0 24 24">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
@@ -798,19 +795,14 @@
         <div class="venue-address-text">El Manzala, Egypt</div>
       </div>
 
+      <!-- Invitation Card Image Moved Here at the Bottom -->
+      <img src="Invitationcard.jpg" alt="Wedding Invitation Card" class="bottom-card-img" onerror="this.style.display='none'">
+
       <!-- Messages / Guestbook Display -->
       <div class="guestbook-section">
         <div class="guestbook-title">MESSAGES FOR THE COUPLE</div>
         <div class="messages-list" id="messages-container">
-          <div class="message-card">
-            <div class="message-sender">
-              <span>Soso & Family</span>
-              <span class="message-time">Just now</span>
-            </div>
-            <div class="message-body">
-              ألف مبروك لأحلى عروسين إبراهيم وسهير! ربنا يتمملكم على خير ويسعدكم يا رب ❤️✨
-            </div>
-          </div>
+          <!-- Messages will load dynamically from localStorage -->
         </div>
       </div>
 
@@ -925,12 +917,54 @@
       document.body.removeChild(link);
     }
 
-    // Modal Form Logic
+    // Modal Form & LocalStorage Guestbook Logic
     const modal = document.getElementById('message-modal');
     const openModalBtn = document.getElementById('open-modal-btn');
     const closeModalBtn = document.getElementById('close-modal-btn');
     const msgForm = document.getElementById('msg-form');
     const messagesContainer = document.getElementById('messages-container');
+
+    // Default message
+    const defaultMessages = [
+      {
+        name: "Soso & Family",
+        text: "ألف مبروك لأحلى عروسين إبراهيم وسهير! ربنا يتمملكم على خير ويسعدكم يا رب ❤️✨",
+        time: "Just now"
+      }
+    ];
+
+    function loadMessages() {
+      const stored = localStorage.getItem('wedding_messages');
+      const messages = stored ? JSON.parse(stored) : defaultMessages;
+      
+      messagesContainer.innerHTML = '';
+      messages.forEach(msg => {
+        const card = document.createElement('div');
+        card.className = 'message-card';
+        card.innerHTML = `
+          <div class="message-sender">
+            <span>${escapeHtml(msg.name)}</span>
+            <span class="message-time">${escapeHtml(msg.time)}</span>
+          </div>
+          <div class="message-body">${escapeHtml(msg.text)}</div>
+        `;
+        messagesContainer.appendChild(card);
+      });
+    }
+
+    function saveMessage(name, text) {
+      const stored = localStorage.getItem('wedding_messages');
+      const messages = stored ? JSON.parse(stored) : [...defaultMessages];
+      
+      messages.unshift({
+        name: name,
+        text: text,
+        time: "Just now"
+      });
+
+      localStorage.setItem('wedding_messages', JSON.stringify(messages));
+      loadMessages();
+    }
 
     openModalBtn.addEventListener('click', () => {
       modal.classList.add('active');
@@ -952,17 +986,7 @@
       const text = document.getElementById('guest-message').value.trim();
 
       if (name && text) {
-        const newCard = document.createElement('div');
-        newCard.className = 'message-card';
-        newCard.innerHTML = `
-          <div class="message-sender">
-            <span>${escapeHtml(name)}</span>
-            <span class="message-time">Just now</span>
-          </div>
-          <div class="message-body">${escapeHtml(text)}</div>
-        `;
-
-        messagesContainer.prepend(newCard);
+        saveMessage(name, text);
         msgForm.reset();
         modal.classList.remove('active');
       }
@@ -971,6 +995,9 @@
     function escapeHtml(str) {
       return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
+
+    // Load messages on startup
+    loadMessages();
   </script>
 </body>
 </html>
