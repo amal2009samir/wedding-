@@ -1,484 +1,975 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>دعوة زفاف إبراهيم وسهير 💍</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ibrahim & Soheir Wedding Invitation</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
+    :root {
+      --bg-cream: #fbf9f4;
+      --royal-blue: #12376d;
+      --royal-blue-light: #1b4b8f;
+      --gold-accent: #c5a059;
+      --text-dark: #222b38;
+      --text-muted: #5a6b82;
+      --card-bg: #ffffff;
     }
 
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      position: fixed;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      background: radial-gradient(circle at center, #2d124d 0%, #0f041c 100%);
-      color: #fff;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px;
-    }
-
-    .header-box { text-align: center; margin-top: 5px; z-index: 10; width: 100%; }
-    .header-box h1 { font-size: 1.5rem; color: #ffd700; text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
-    .header-box p { font-size: 0.85rem; color: #e2d1f9; margin-top: 2px; }
-
-    .game-stage {
-      position: relative;
-      width: 100%;
-      max-width: 360px;
-      height: 65vh;
+      background-color: var(--royal-blue);
+      font-family: 'Cinzel', serif;
+      color: var(--text-dark);
       display: flex;
       justify-content: center;
-      align-items: flex-end;
-      perspective: 1000px;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    .speech-bubble {
-      position: absolute;
-      top: 2%;
-      padding: 8px 14px;
-      background: #ffffff;
-      color: #d32f2f;
-      font-weight: bold;
-      font-size: 0.9rem;
-      border-radius: 20px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
-      opacity: 0;
-      transform: scale(0.5);
-      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      pointer-events: none;
-      z-index: 30;
-      text-align: center;
-      border: 2px solid #ff5252;
-      white-space: nowrap;
-    }
-    .speech-bubble.show { opacity: 1; transform: scale(1); }
-
-    .characters-container {
-      position: relative;
+    /* Mobile Container Wrapper */
+    .app-container {
       width: 100%;
-      height: 250px;
-      display: flex;
-      justify-content: space-around;
-      align-items: flex-end;
-      z-index: 5;
-    }
-
-    .character {
+      max-width: 480px;
+      background-color: var(--bg-cream);
+      min-height: 100vh;
       position: relative;
-      width: 120px;
-      height: 210px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    /* Floating Music Control Button */
+    .music-btn {
+      position: fixed;
+      bottom: 25px;
+      right: 20px;
+      width: 46px;
+      height: 46px;
+      background-color: var(--royal-blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(18, 55, 109, 0.4);
+      z-index: 99;
       cursor: pointer;
-      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-      filter: drop-shadow(0px 10px 8px rgba(0,0,0,0.5));
+      border: 2px solid var(--gold-accent);
+      transition: transform 0.2s;
     }
 
-    /* حالة الخصام في الأول: مديين ظهرهم لبعض */
-    .groom-char { transform: scaleX(-1); }
-    .bride-char { transform: scaleX(1); }
-
-    /* أنيميشن الحضن */
-    .game-stage.hug .groom-char { transform: translateX(35px) scaleX(1) scale(1.05); }
-    .game-stage.hug .bride-char { transform: translateX(-35px) scaleX(-1) scale(1.05); }
-
-    /* أنيميشن الرقص والطنططة */
-    @keyframes dance {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      25% { transform: translateY(-15px) rotate(-5deg); }
-      75% { transform: translateY(-15px) rotate(5deg); }
+    .music-btn:active {
+      transform: scale(0.92);
     }
-    .dancing { animation: dance 0.5s ease-in-out infinite !important; }
 
-    @keyframes shakeAngry {
-      0%, 100% { transform: scale(1.05) rotate(0deg); }
-      20% { transform: scale(1.1) rotate(-8deg); }
-      40% { transform: scale(1.1) rotate(8deg); }
-      60% { transform: scale(1.1) rotate(-8deg); }
-      80% { transform: scale(1.1) rotate(8deg); }
+    .equalizer-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 18px;
     }
-    .angry-anim { animation: shakeAngry 0.4s ease-in-out infinite !important; }
 
-    /* الظرف الـ 3D */
-    .envelope-box {
+    .bar {
+      width: 3px;
+      background-color: #fff;
+      border-radius: 2px;
+      height: 4px;
+    }
+
+    .music-btn.playing .bar {
+      animation: bounce 1.2s infinite ease-in-out alternate;
+    }
+
+    .music-btn.playing .bar:nth-child(1) { animation-delay: 0.1s; }
+    .music-btn.playing .bar:nth-child(2) { animation-delay: 0.4s; }
+    .music-btn.playing .bar:nth-child(3) { animation-delay: 0.2s; }
+
+    @keyframes bounce {
+      0% { height: 4px; }
+      100% { height: 18px; }
+    }
+
+    /* --- OVERLAY COVER CARD (First Screen) --- */
+    .cover-overlay {
       position: absolute;
-      top: 5%;
-      width: 240px;
-      height: 160px;
-      perspective: 1000px;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #12376d 0%, #0d2850 100%);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.8s ease, visibility 0.8s;
+    }
+
+    .cover-overlay.hidden {
       opacity: 0;
-      transform: translateY(-40px) scale(0.5);
-      transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      visibility: hidden;
       pointer-events: none;
-      z-index: 20;
-    }
-    .envelope-box.show { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
-
-    .env-wrapper {
-      position: relative; width: 100%; height: 100%;
-      background: #e5b887; border-radius: 10px;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.6); cursor: pointer;
-    }
-    .env-lid {
-      position: absolute; top: 0; left: 0; width: 0; height: 0;
-      border-left: 120px solid transparent; border-right: 120px solid transparent;
-      border-top: 90px solid #cb9b67; transform-origin: top;
-      transition: transform 0.7s ease; z-index: 4;
-    }
-    
-    .env-card {
-      position: absolute; left: 12px; right: 12px; bottom: 8px; height: 140px;
-      border-radius: 8px; z-index: 2;
-      transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-      overflow: hidden;
-      border: 2px solid #fff;
     }
 
-    .env-card img { width: 100%; height: 100%; object-fit: cover; }
-
-    .env-pocket {
-      position: absolute; bottom: 0; left: 0; width: 0; height: 0;
-      border-left: 120px solid #f3d4ae; border-right: 120px solid #f3d4ae;
-      border-bottom: 85px solid #dcae7d; border-top: 75px solid transparent;
-      border-radius: 0 0 10px 10px; z-index: 3;
+    .cover-card {
+      background-color: var(--bg-cream);
+      width: 100%;
+      border-radius: 16px;
+      padding: 30px 20px 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      position: relative;
     }
-    .env-wrapper.open .env-lid { transform: rotateX(180deg); z-index: 1; }
-    .env-wrapper.open .env-card { transform: translateY(-90px) scale(1.05); z-index: 5; }
 
-    /* النافذة المنبثقة لرؤية الدعوة */
-    .media-modal {
-      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-      background: rgba(0,0,0,0.92); z-index: 100; display: none;
-      justify-content: center; align-items: center; flex-direction: column;
-      padding: 15px;
-    }
-    .media-modal.active { display: flex; }
-
-    .modal-image {
-      max-width: 90%;
-      max-height: 75vh;
-      object-fit: contain;
+    .card-preview-img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
       border-radius: 12px;
-      box-shadow: 0 0 25px rgba(255,255,255,0.8);
-      animation: popUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid var(--gold-accent);
+      margin-bottom: 20px;
     }
 
-    .close-btn {
-      margin-top: 15px;
-      padding: 10px 30px;
-      background: #ff5252;
-      color: white;
+    .heart-badge {
+      width: 50px;
+      height: 50px;
+      background-color: var(--royal-blue);
+      border-radius: 50%;
+      margin: -25px auto 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(18, 55, 109, 0.3);
+      position: relative;
+      z-index: 2;
+    }
+
+    .heart-badge svg {
+      width: 22px;
+      height: 22px;
+      fill: #ffffff;
+    }
+
+    .cover-names {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--royal-blue);
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+
+    .cover-amp {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .cover-date {
+      font-size: 15px;
+      color: var(--royal-blue);
+      margin: 15px 0 6px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .cover-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 25px;
+    }
+
+    .open-btn {
+      background-color: var(--royal-blue);
+      color: #ffffff;
       border: none;
-      border-radius: 20px;
-      font-weight: bold;
-      font-size: 1rem;
+      padding: 12px 42px;
+      border-radius: 25px;
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(18, 55, 109, 0.35);
+      transition: all 0.3s ease;
+    }
+
+    .open-btn:hover {
+      background-color: var(--royal-blue-light);
+      transform: translateY(-2px);
+    }
+
+    /* --- MAIN INVITATION CONTENT --- */
+    .main-content {
+      padding: 30px 20px 60px;
+      text-align: center;
+      background-image: linear-gradient(180deg, #fbf9f4 0%, #f4efe4 100%);
+    }
+
+    /* Royal Frame Header */
+    .royal-frame-wrapper {
+      position: relative;
+      margin: 10px auto 30px;
+      padding: 40px 20px 30px;
+      background: #ffffff;
+      border-radius: 120px 120px 20px 20px;
+      border: 2px solid var(--gold-accent);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+    }
+
+    .royal-frame-wrapper::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      right: 6px;
+      bottom: 6px;
+      border: 1px solid var(--royal-blue);
+      border-radius: 115px 115px 15px 15px;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    .main-names-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--royal-blue);
+      letter-spacing: 3px;
+    }
+
+    .main-ampersand {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 18px;
+      color: var(--gold-accent);
+      margin: 8px 0;
+    }
+
+    /* Ceremony Info Section */
+    .ceremony-info-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--royal-blue);
+      margin-top: 25px;
+      margin-bottom: 12px;
+    }
+
+    .announce-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    .couple-details {
+      margin-bottom: 30px;
+    }
+
+    .person-name {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--royal-blue);
+      letter-spacing: 1px;
+    }
+
+    .person-role {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      margin: 4px 0 16px;
+    }
+
+    /* Date Header Block */
+    .date-display-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--royal-blue);
+      letter-spacing: 2px;
+      margin: 30px 0 10px;
+    }
+
+    .date-display-header .day-num {
+      font-size: 32px;
+      font-weight: 700;
+      border-left: 2px solid var(--gold-accent);
+      border-right: 2px solid var(--gold-accent);
+      padding: 0 15px;
+      color: var(--royal-blue);
+    }
+
+    .year-display {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 25px;
+      letter-spacing: 2px;
+    }
+
+    /* Countdown Styling */
+    .countdown-section {
+      margin: 25px 0 30px;
+    }
+
+    .countdown-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--royal-blue);
+      margin-bottom: 12px;
+    }
+
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .time-box {
+      background-color: var(--card-bg);
+      border: 1px solid rgba(18, 55, 109, 0.15);
+      border-radius: 8px;
+      padding: 8px 10px;
+      min-width: 65px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .time-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--royal-blue);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .time-lbl {
+      font-size: 9px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 2px;
+    }
+
+    /* Royal Calendar Widget */
+    .calendar-card {
+      background: #ffffff;
+      border: 1px solid var(--gold-accent);
+      border-radius: 12px;
+      padding: 20px 15px;
+      margin: 20px 0 25px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+    }
+
+    .calendar-month-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--royal-blue);
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+    }
+
+    .calendar-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+    }
+
+    .calendar-table th {
+      color: var(--text-muted);
+      font-weight: 500;
+      padding-bottom: 10px;
+      font-size: 11px;
+    }
+
+    .calendar-table td {
+      padding: 8px 0;
+      color: var(--text-dark);
+      text-align: center;
+    }
+
+    .calendar-table td.wedding-day {
+      background-color: var(--royal-blue);
+      color: #ffffff;
+      font-weight: 700;
+      border-radius: 50%;
+      position: relative;
+      box-shadow: 0 3px 8px rgba(18, 55, 109, 0.4);
+    }
+
+    .calendar-table td.wedding-day::after {
+      content: '♥';
+      position: absolute;
+      top: -6px;
+      right: 2px;
+      font-size: 9px;
+      color: var(--gold-accent);
+    }
+
+    /* Action Buttons */
+    .action-btn-link {
+      display: inline-block;
+      color: var(--royal-blue);
+      font-size: 12px;
+      text-decoration: underline;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .main-action-btn {
+      width: 100%;
+      background-color: var(--royal-blue);
+      color: #ffffff;
+      border: none;
+      padding: 15px 20px;
+      border-radius: 30px;
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(18, 55, 109, 0.3);
+      transition: background-color 0.3s;
+      margin-bottom: 35px;
+    }
+
+    .main-action-btn:hover {
+      background-color: var(--royal-blue-light);
+    }
+
+    /* Venue Section */
+    .venue-section {
+      border-top: 1px solid rgba(18, 55, 109, 0.15);
+      padding-top: 30px;
+      margin-top: 10px;
+    }
+
+    .venue-title-header {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--royal-blue);
+      margin-bottom: 12px;
+    }
+
+    .venue-name-text {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--royal-blue);
+      margin-bottom: 4px;
+      letter-spacing: 1px;
+    }
+
+    .venue-address-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    /* --- MESSAGES / GUESTBOOK --- */
+    .guestbook-section {
+      margin-top: 40px;
+      border-top: 1px dashed var(--gold-accent);
+      padding-top: 30px;
+      text-align: center;
+    }
+
+    .guestbook-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--royal-blue);
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .messages-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding: 5px;
+    }
+
+    .message-card {
+      background: #ffffff;
+      border: 1px solid rgba(197, 160, 89, 0.3);
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: left;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .message-sender {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--royal-blue);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .message-time {
+      font-size: 10px;
+      color: #999;
+      font-weight: 400;
+    }
+
+    .message-body {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      color: #444;
+      line-height: 1.4;
+    }
+
+    /* Modal Styling */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 16px;
+      padding: 25px 20px;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      border: 1px solid var(--gold-accent);
+      transform: translateY(20px);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: translateY(0);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: none;
+      border: none;
+      font-size: 20px;
+      color: var(--text-muted);
       cursor: pointer;
     }
 
-    @keyframes popUp {
-      0% { transform: scale(0.3); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
+    .modal-heading {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--royal-blue);
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      text-align: center;
     }
 
-    .btn-hug {
-      background: linear-gradient(135deg, #ff4081 0%, #d81b60 100%);
-      color: #fff; border: none; padding: 12px 28px; font-size: 1rem;
-      font-weight: bold; border-radius: 30px; cursor: pointer;
-      box-shadow: 0 5px 20px rgba(216, 27, 96, 0.5); margin-bottom: 20px;
+    .modal-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 20px;
     }
 
-    /* صوارخ الألعاب النارية */
-    #fireworksCanvas {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      pointer-events: none; z-index: 90;
+    .form-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--royal-blue);
+      margin-bottom: 5px;
+      letter-spacing: 1px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ccd5e1;
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--royal-blue);
+    }
+
+    .submit-msg-btn {
+      width: 100%;
+      background-color: var(--royal-blue);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 25px;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      margin-top: 10px;
     }
   </style>
 </head>
 <body>
 
-  <canvas id="fireworksCanvas"></canvas>
+  <!-- Audio Element (Uses Local Sound File) -->
+  <audio id="wedding-audio" loop preload="auto">
+    <source src="ام كلثوم.mp3" type="audio/mpeg">
+  </audio>
 
-  <div class="header-box">
-    <h1>💕 𝑺𝒐𝒔𝒐&Ibrahim  💕</h1>
-    <p id="subHint">! ✨</p>
-  </div>
+  <div class="app-container">
 
-  <div class="game-stage" id="stage">
-    <div class="speech-bubble" id="speechBubble">غيارين عليكِ! 😡</div>
+    <!-- Music Control Button -->
+    <div class="music-btn" id="music-toggle" title="Toggle Music">
+      <div class="equalizer-bars">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+    </div>
 
-    <div class="envelope-box" id="envelopeBox">
-      <div class="env-wrapper" id="envWrapper">
-        <div class="env-lid"></div>
-        <div class="env-card">
-          <!-- صورة الدعوة حسب اسم الملف المرفوع -->
-          <img src="Invitationcard.jpg" alt="الكارت">
+    <!-- FIRST SCREEN: COVER CARD OVERLAY -->
+    <div class="cover-overlay" id="cover-overlay">
+      <div class="cover-card">
+        <!-- Invitation Card Image -->
+        <img src="Invitationcard.jpg" alt="Wedding Invitation Card" class="card-preview-img" onerror="this.style.display='none'">
+
+        <div class="heart-badge">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
         </div>
-        <div class="env-pocket"></div>
+
+        <div class="cover-names">IBRAHIM</div>
+        <div class="cover-amp">&</div>
+        <div class="cover-names">SOHEIR</div>
+
+        <div class="cover-date">August 11, 2026</div>
+        <div class="cover-subtitle">Cordially Invites</div>
+
+        <button class="open-btn" id="open-card-btn">Open</button>
       </div>
     </div>
 
-    <!-- الشخصيات -->
-    <div class="characters-container">
-      <div class="character groom-char" id="groom">
-        <svg viewBox="0 0 100 160" width="100%" height="100%">
-          <defs>
-            <linearGradient id="suitGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#0f0f1a"/>
-              <stop offset="50%" stop-color="#2a2a40"/>
-              <stop offset="100%" stop-color="#0f0f1a"/>
-            </linearGradient>
-            <radialGradient id="faceGrad" cx="50%" cy="40%" r="60%">
-              <stop offset="0%" stop-color="#ffe4c4"/>
-              <stop offset="100%" stop-color="#ffb07c"/>
-            </radialGradient>
-          </defs>
-          <rect x="20" y="70" width="60" height="85" rx="12" fill="url(#suitGrad)" />
-          <polygon points="50,70 35,110 65,110" fill="#ffffff" />
-          <polygon points="40,75 50,80 40,85" fill="#e91e63" />
-          <polygon points="60,75 50,80 60,85" fill="#e91e63" />
-          <circle cx="50" cy="45" r="30" fill="url(#faceGrad)" />
-          <path d="M 18 42 Q 50 8 82 42 Q 75 20 50 20 Q 25 20 18 42 Z" fill="#2b1d0c" />
-          <circle cx="38" cy="45" r="5" fill="#111" />
-          <circle cx="62" cy="45" r="5" fill="#111" />
-          <!-- الفم النكد/التكشيرة في الأول -->
-          <path id="groomMouth" d="M 42 62 Q 50 54 58 62" stroke="#d81b60" stroke-width="3" fill="none" stroke-linecap="round" />
-          <!-- حواجب زعلانة -->
-          <path id="groomAngryBrow" d="M 30 38 L 45 44 M 70 38 L 55 44" stroke="#2b1d0c" stroke-width="3" stroke-linecap="round" />
-        </svg>
+    <!-- MAIN INVITATION PAGE -->
+    <div class="main-content">
+      
+      <!-- Royal Decorative Frame -->
+      <div class="royal-frame-wrapper">
+        <div class="main-names-title">IBRAHIM</div>
+        <div class="main-ampersand">&</div>
+        <div class="main-names-title">SOHEIR</div>
       </div>
 
-      <div class="character bride-char" id="bride">
-        <svg viewBox="0 0 100 160" width="100%" height="100%">
-          <defs>
-            <linearGradient id="dressGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#eaeaea"/>
-              <stop offset="50%" stop-color="#ffffff"/>
-              <stop offset="100%" stop-color="#d6d6d6"/>
-            </linearGradient>
-          </defs>
-          <path d="M 15 155 L 32 68 L 68 68 L 85 155 Z" fill="url(#dressGrad)" />
-          <circle cx="50" cy="45" r="30" fill="url(#faceGrad)" />
-          <path d="M 15 45 Q 50 5 85 45 Q 88 120 50 130 Q 12 120 15 45 Z" fill="#ffffff" opacity="0.6" />
-          <path d="M 36 22 L 43 28 L 50 16 L 57 28 L 64 22 L 60 32 L 40 32 Z" fill="#ffd700" />
-          <circle cx="38" cy="45" r="5" fill="#111" />
-          <circle cx="62" cy="45" r="5" fill="#111" />
-          <!-- الفم النكد/التكشيرة في الأول -->
-          <path id="brideMouth" d="M 43 62 Q 50 55 57 62" stroke="#e91e63" stroke-width="3" fill="none" stroke-linecap="round" />
-          <!-- حواجب زعلانة -->
-          <path id="brideAngryBrow" d="M 30 38 L 45 44 M 70 38 L 55 44" stroke="#2b1d0c" stroke-width="3" stroke-linecap="round" />
-        </svg>
+      <!-- Ceremony Info -->
+      <div class="ceremony-info-title">CEREMONY INFO</div>
+      <div class="announce-text">
+        We joyfully announce<br>the wedding of our children
       </div>
+
+      <div class="couple-details">
+        <div class="person-name">Ibrahim</div>
+        <div class="person-role">GROOM</div>
+        <div style="font-family:'Playfair Display'; font-style:italic; color:var(--gold-accent); margin: 6px 0;">&</div>
+        <div class="person-name">Soheir</div>
+        <div class="person-role">BRIDE</div>
+      </div>
+
+      <!-- Date Section -->
+      <div class="date-display-header">
+        <span>TUESDAY</span>
+        <span class="day-num">11</span>
+        <span>AUGUST</span>
+      </div>
+      <div class="year-display">2026</div>
+
+      <!-- Live Countdown -->
+      <div class="countdown-section">
+        <div class="countdown-title">COUNTDOWN</div>
+        <div class="countdown-grid">
+          <div class="time-box">
+            <div class="time-val" id="cd-days">00</div>
+            <div class="time-lbl">Days</div>
+          </div>
+          <div class="time-box">
+            <div class="time-val" id="cd-hours">00</div>
+            <div class="time-lbl">Hours</div>
+          </div>
+          <div class="time-box">
+            <div class="time-val" id="cd-min">00</div>
+            <div class="time-lbl">Min</div>
+          </div>
+          <div class="time-box">
+            <div class="time-val" id="cd-sec">00</div>
+            <div class="time-lbl">Sec</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- August 2026 Calendar -->
+      <div class="calendar-card">
+        <div class="calendar-month-title">August 2026</div>
+        <table class="calendar-table">
+          <thead>
+            <tr>
+              <th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th><th>Su</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td></td><td></td><td></td><td></td><td></td><td>1</td><td>2</td>
+            </tr>
+            <tr>
+              <td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td>
+            </tr>
+            <tr>
+              <td>10</td><td class="wedding-day">11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td>
+            </tr>
+            <tr>
+              <td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td>
+            </tr>
+            <tr>
+              <td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td>
+            </tr>
+            <tr>
+              <td>31</td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="action-btn-link" onclick="addToCalendar()">Add to Calendar</div>
+
+      <!-- Leave Message Action Button -->
+      <button class="main-action-btn" id="open-modal-btn">LEAVE A MESSAGE FOR THE COUPLE</button>
+
+      <!-- Venue Info -->
+      <div class="venue-section">
+        <div class="venue-title-header">WEDDING RECEPTION VENUE</div>
+        <div class="venue-name-text">La Casa</div>
+        <div class="venue-address-text">El Manzala, Egypt</div>
+      </div>
+
+      <!-- Messages / Guestbook Display -->
+      <div class="guestbook-section">
+        <div class="guestbook-title">MESSAGES FOR THE COUPLE</div>
+        <div class="messages-list" id="messages-container">
+          <div class="message-card">
+            <div class="message-sender">
+              <span>Soso & Family</span>
+              <span class="message-time">Just now</span>
+            </div>
+            <div class="message-body">
+              ألف مبروك لأحلى عروسين إبراهيم وسهير! ربنا يتمملكم على خير ويسعدكم يا رب ❤️✨
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 
-  <div class="controls">
-    <button class="btn-hug" id="hugBtn">✨ a hug  💖</button>
+  <!-- MODAL: WRITE MESSAGE -->
+  <div class="modal-overlay" id="message-modal">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="close-modal-btn">&times;</button>
+      <div class="modal-heading">LEAVE A MESSAGE</div>
+      <div class="modal-desc">Share your sweet wishes with Ibrahim & Soheir</div>
+      
+      <form id="msg-form">
+        <div class="form-group">
+          <label for="guest-name">YOUR NAME</label>
+          <input type="text" id="guest-name" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+          <label for="guest-message">YOUR MESSAGE</label>
+          <textarea id="guest-message" rows="4" placeholder="Write your congratulations message..." required></textarea>
+        </div>
+        <button type="submit" class="submit-msg-btn">SEND MESSAGE</button>
+      </form>
+    </div>
   </div>
-
-  <!-- الشاشة المنبثقة للتكبير -->
-  <div class="media-modal" id="mediaModal">
-    <img class="modal-image" id="invitationImg" src="Invitationcard.jpg" alt="دعوة الزفاف">
-    <button class="close-btn" id="closeModal">إغلاق ✖</button>
-  </div>
-
-  <!-- الأصوات والموسيقى المربوطة بأسماء الملفات لديك -->
-  <audio id="weddingSong" src="song.mp3" playsinline></audio>
-  <audio id="brideAudio" src="soso.mp3" playsinline></audio>
-  <audio id="groomAudio" src="Sound1.mp3" playsinline></audio>
 
   <script>
-    const stage = document.getElementById('stage');
-    const hugBtn = document.getElementById('hugBtn');
-    const envelopeBox = document.getElementById('envelopeBox');
-    const envWrapper = document.getElementById('envWrapper');
-    const speechBubble = document.getElementById('speechBubble');
-    const subHint = document.getElementById('subHint');
+    // Audio Player Controller
+    const audio = document.getElementById('wedding-audio');
+    const musicBtn = document.getElementById('music-toggle');
+    let isPlaying = false;
 
-    const groom = document.getElementById('groom');
-    const bride = document.getElementById('bride');
-    const groomMouth = document.getElementById('groomMouth');
-    const brideMouth = document.getElementById('brideMouth');
-    const groomAngryBrow = document.getElementById('groomAngryBrow');
-    const brideAngryBrow = document.getElementById('brideAngryBrow');
-
-    const mediaModal = document.getElementById('mediaModal');
-    const closeModal = document.getElementById('closeModal');
-
-    const weddingSong = document.getElementById('weddingSong');
-    const brideAudio = document.getElementById('brideAudio');
-    const groomAudio = document.getElementById('groomAudio');
-
-    let isHugged = false;
-    let isPartyOver = false;
-
-    // تجهيز الملفات الصوتية لتتجاوز قيود الموبايل
-    hugBtn.addEventListener('click', () => {
-      weddingSong.play().then(() => { weddingSong.pause(); weddingSong.currentTime = 0; }).catch(() => {});
-      brideAudio.play().then(() => { brideAudio.pause(); brideAudio.currentTime = 0; }).catch(() => {});
-      groomAudio.play().then(() => { groomAudio.pause(); groomAudio.currentTime = 0; }).catch(() => {});
-
-      stage.classList.add('hug');
-      isHugged = true;
-      hugBtn.style.display = 'none';
-      subHint.textContent = "افتحي الظرف فوق لرؤية الدعوة! ✨";
-
-      // تحويل الفم للابتسامة وإخفاء الحواجب النكد
-      groomMouth.setAttribute('d', 'M 42 58 Q 50 64 58 58');
-      brideMouth.setAttribute('d', 'M 43 58 Q 50 63 57 58');
-      groomAngryBrow.style.opacity = '0';
-      brideAngryBrow.style.opacity = '0';
-
-      setTimeout(() => {
-        envelopeBox.classList.add('show');
-      }, 600);
-    });
-
-    // فتح الظرف وبداية الاحتفال (الأغنية + الرقص + الصواريخ لمدة 11 ثانية)
-    envWrapper.addEventListener('click', () => {
-      envWrapper.classList.add('open');
-      
-      // تشغيل أغنية الزفاف
-      weddingSong.currentTime = 0;
-      weddingSong.play().catch(e => console.log(e));
-
-      // تشغيل أنيميشن الرقص
-      groom.classList.add('dancing');
-      bride.classList.add('dancing');
-
-      // تشغيل الصواريخ / الألعاب النارية
-      startFireworks();
-
-      setTimeout(() => {
-        mediaModal.classList.add('active');
-      }, 800);
-
-      // بعد 11 ثانية ينتهي الاحتفال
-      setTimeout(() => {
-        weddingSong.pause();
-        groom.classList.remove('dancing');
-        bride.classList.remove('dancing');
-        stopFireworks();
-        isPartyOver = true;
-        subHint.textContent = "جربي اضغطي على العريس أو العروسة  ! 😉";
-      }, 11000);
-    });
-
-    closeModal.addEventListener('click', () => {
-      mediaModal.classList.remove('active');
-    });
-
-    // لمس العريس -> العروسة تغضب وتغير (صوت soso.mp3)
-    groom.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (!isHugged || !isPartyOver) return;
-
-      bride.classList.add('angry-anim');
-      brideAngryBrow.style.opacity = '1';
-      speechBubble.textContent = "العروسة: بتكلمي جوزييي ليه؟! 😡🔥";
-      speechBubble.style.left = '45%';
-      speechBubble.classList.add('show');
-
-      brideAudio.currentTime = 0;
-      brideAudio.play().catch(err => console.log(err));
-
-      setTimeout(() => {
-        bride.classList.remove('angry-anim');
-        brideAngryBrow.style.opacity = '0';
-        speechBubble.classList.remove('show');
-      }, 1600);
-    });
-
-    // لمس العروسة -> العريس يغضب ويغير (صوت Sound1.mp3)
-    bride.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (!isHugged || !isPartyOver) return;
-
-      groom.classList.add('angry-anim');
-      groomAngryBrow.style.opacity = '1';
-      speechBubble.textContent = "العريس: حد يلمس مراتي بردو؟! 😤⚔️";
-      speechBubble.style.left = '5%';
-      speechBubble.classList.add('show');
-
-      groomAudio.currentTime = 0;
-      groomAudio.play().catch(err => console.log(err));
-
-      setTimeout(() => {
-        groom.classList.remove('angry-anim');
-        groomAngryBrow.style.opacity = '0';
-        speechBubble.classList.remove('show');
-      }, 1600);
-    });
-
-    // محاكاة الألعاب النارية والصواريخ Canvas
-    const canvas = document.getElementById('fireworksCanvas');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-    let fireworksInterval;
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    function createParticle(x, y) {
-      const count = 30;
-      for (let i = 0; i < count; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 5 + 2;
-        particles.push({
-          x: x, y: y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          color: `hsl(${Math.random() * 360}, 100%, 60%)`,
-          alpha: 1,
-          life: Math.random() * 20 + 20
-        });
+    function toggleAudio() {
+      if (isPlaying) {
+        audio.pause();
+        musicBtn.classList.remove('playing');
+        isPlaying = false;
+      } else {
+        audio.play().then(() => {
+          musicBtn.classList.add('playing');
+          isPlaying = true;
+        }).catch(err => console.log("Audio play error:", err));
       }
     }
 
-    function updateParticles() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let i = particles.length - 1; i >= 0; i--) {
-        let p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.alpha -= 0.02;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = Math.max(p.alpha, 0);
-        ctx.fill();
-        if (p.alpha <= 0) particles.splice(i, 1);
+    musicBtn.addEventListener('click', toggleAudio);
+
+    // Open Cover Overlay
+    const openBtn = document.getElementById('open-card-btn');
+    const coverOverlay = document.getElementById('cover-overlay');
+
+    openBtn.addEventListener('click', () => {
+      coverOverlay.classList.add('hidden');
+      toggleAudio();
+    });
+
+    // Countdown Timer Logic
+    const weddingDate = new Date('August 11, 2026 19:00:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = weddingDate - now;
+
+      if (diff > 0) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('cd-days').innerText = String(days).padStart(2, '0');
+        document.getElementById('cd-hours').innerText = String(hours).padStart(2, '0');
+        document.getElementById('cd-min').innerText = String(minutes).padStart(2, '0');
+        document.getElementById('cd-sec').innerText = String(seconds).padStart(2, '0');
+      } else {
+        document.getElementById('cd-days').innerText = '00';
+        document.getElementById('cd-hours').innerText = '00';
+        document.getElementById('cd-min').innerText = '00';
+        document.getElementById('cd-sec').innerText = '00';
       }
-      if (fireworksInterval) requestAnimationFrame(updateParticles);
     }
 
-    function startFireworks() {
-      fireworksInterval = setInterval(() => {
-        createParticle(Math.random() * canvas.width, Math.random() * (canvas.height * 0.5));
-      }, 300);
-      updateParticles();
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Add to Calendar Integration
+    function addToCalendar() {
+      const title = "Wedding of Ibrahim & Soheir";
+      const details = "Join us in celebrating the wedding of Ibrahim & Soheir at La Casa, El Manzala.";
+      const location = "La Casa, El Manzala, Egypt";
+      const startDate = "20260811T190000Z";
+      const endDate = "20260811T230000Z";
+
+      const icsData = 
+        "BEGIN:VCALENDAR\n" +
+        "VERSION:2.0\n" +
+        "BEGIN:VEVENT\n" +
+        "SUMMARY:" + title + "\n" +
+        "DESCRIPTION:" + details + "\n" +
+        "LOCATION:" + location + "\n" +
+        "DTSTART:" + startDate + "\n" +
+        "DTEND:" + endDate + "\n" +
+        "END:VEVENT\n" +
+        "END:VCALENDAR";
+
+      const blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = window.URL.createObjectURL(blob);
+      link.setAttribute('download', 'Ibrahim_Soheir_Wedding.ics');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     }
 
-    function stopFireworks() {
-      clearInterval(fireworksInterval);
-      fireworksInterval = null;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // Modal Form Logic
+    const modal = document.getElementById('message-modal');
+    const openModalBtn = document.getElementById('open-modal-btn');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const msgForm = document.getElementById('msg-form');
+    const messagesContainer = document.getElementById('messages-container');
+
+    openModalBtn.addEventListener('click', () => {
+      modal.classList.add('active');
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+      modal.classList.remove('active');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('active');
+      }
+    });
+
+    msgForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guest-name').value.trim();
+      const text = document.getElementById('guest-message').value.trim();
+
+      if (name && text) {
+        const newCard = document.createElement('div');
+        newCard.className = 'message-card';
+        newCard.innerHTML = `
+          <div class="message-sender">
+            <span>${escapeHtml(name)}</span>
+            <span class="message-time">Just now</span>
+          </div>
+          <div class="message-body">${escapeHtml(text)}</div>
+        `;
+
+        messagesContainer.prepend(newCard);
+        msgForm.reset();
+        modal.classList.remove('active');
+      }
+    });
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
   </script>
 </body>
